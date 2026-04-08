@@ -1,0 +1,361 @@
+{
+  "handoff_document": {
+    "meta": {
+      "created": "2026-02-25",
+      "purpose": "合同会社ブロンドのコーポレートサイト改修プロジェクトの完全引き継ぎ",
+      "source": "Claude Opus 4.6 チャットでのヒアリング結果",
+      "instruction_to_next_ai": "このドキュメントにはサイト改修に必要な全情報が含まれています。Phase 1（MCP内部調査）から実行を開始してください。設計書セクションの内容はクライアント確認済みです。"
+    },
+
+    "project_overview": {
+      "what": "合同会社ブロンドの既存WordPressコーポレートサイト（blonde-biz.co.jp）を、スタイリッシュなテック企業風に全面改修する",
+      "current_state": "素人が作った状態。ダークテーマだが安っぽい。テキストが素人感。ページ構成が少ない。画像がAI生成感。ヘッダー・フッターが貧弱。ブランドカラーが活きていない。",
+      "target_state": "審査耐性 + 営業集客力のある、ネイビーダークテーマのスタイリッシュな企業サイト",
+      "cms": "WordPress",
+      "theme": "Twenty Twenty-Four（変更なし）",
+      "implementation": "MCP経由（AI Engine）でClaude Codeから直接操作。Custom HTMLブロック + 追加CSSで実装。",
+      "site_url": "https://blonde-biz.co.jp/"
+    },
+
+    "mcp_connection": {
+      "server_name": "blonde-wp",
+      "status": "connected（確認済み）",
+      "endpoint": "https://blonde-biz.co.jp/wp-json/mcp/v1/http",
+      "auth": "Bearer blonde-mcp",
+      "add_command": "claude mcp add blonde-wp https://blonde-biz.co.jp/wp-json/mcp/v1/http --transport http --header \"Authorization: Bearer blonde-mcp\"",
+      "available_tools_count": 54,
+      "tool_categories": {
+        "ai_engine_core": 39,
+        "dynamic_rest": 15
+      },
+      "key_tools": {
+        "page_create": "wp_create_post (post_type=page)",
+        "page_update": "wp_update_post / wp_alter_post",
+        "page_delete": "wp_delete_post",
+        "css": "wp_create_post (post_type=custom_css) または wp_alter_post (wp_global_styles投稿)",
+        "template_parts": "wp_alter_post (IDを特定してpost_contentを差し替え)",
+        "media": "wp_upload_media (URL or base64)",
+        "options": "wp_get_option / wp_update_option",
+        "plugins": "wp_list_plugins（PRO版ならインストール/有効化も可能）"
+      },
+      "known_limitations": {
+        "pro_only": ["Plugins管理", "Themes管理", "Database直接クエリ", "Polylang", "WooCommerce"],
+        "workarounds": "custom_cssはwp_create_postでpost_type指定、テンプレートパーツはIDを特定してwp_alter_postで差し替え可能",
+        "previous_attempt_failed": "前回のClaude Code実行では何も変わらなかった。原因はMCPツールの使い方が不正確だった可能性。Phase 1で内部構造を調査してから実行すること。"
+      }
+    },
+
+    "company_profile": {
+      "name_ja": "合同会社ブロンド",
+      "name_en": "Blonde LLC",
+      "established": "2022-10-11",
+      "capital": "5,000,000円",
+      "address": "〒169-0073 東京都新宿区百人町2丁目20番地12号 1-A",
+      "representative": "小林 智",
+      "representative_photo": false,
+      "tel": "080-5816-7687",
+      "email": "info@blonde-biz.co.jp",
+      "team_size": "代表1名（一人運営）",
+      "business": "EC運営代行（法人向け）",
+      "non_business": ["仕入れ", "在庫保有", "製造", "梱包", "発送"],
+      "logistics_note": "物流業務は外部物流事業者が担当、当社は運営管理・業務連携を担当",
+      "pricing": "案件ごとに見積もり（サイトに具体的金額は載せない）",
+      "results": "実績はあるが公開不可",
+      "core_message": "事業者が本来注力すべき時間を取り戻す",
+      "extended_message": "事務処理や管理業務にかかる時間とコストを削減し、販促やブランディングなど価値の高い業務に集中できる環境を整える",
+      "target_clients": "法人クライアント中心",
+      "supported_platforms": [
+        "Amazon",
+        "楽天",
+        "Yahoo!ショッピング",
+        "Shopify",
+        "WooCommerce",
+        "BASE",
+        "STORES"
+      ],
+      "supported_tools": ["ロジクラ", "ネクストエンジン"],
+      "tool_notation_rule": "実名を出すが必ず「等」「一例」を付ける"
+    },
+
+    "brand_design": {
+      "colors": {
+        "primary_light": "#06A4E7",
+        "primary_mid": "#0179C4",
+        "primary_dark": "#022B5F",
+        "tint": "#A5D7E9",
+        "background": "deep navy gradient (NOT black)"
+      },
+      "logo": {
+        "policy": "既存ロゴをそのまま使用（色味が気に入っている）",
+        "hero_usage": "ヒーローセクションでロゴを大きく表示",
+        "main_logo_url": "https://blonde-biz.co.jp/wp-content/uploads/2026/02/blonde_logo_transparent_nohalo_white_less_stroke_clean-1024x683.png",
+        "favicon_logo_url": "https://blonde-biz.co.jp/wp-content/uploads/2026/01/blonde_B_from_black_white_less_stroke_clean-e1770009850239.png"
+      },
+      "theme": "ダーク（ネイビー基調）",
+      "style": "スタイリッシュなテック企業風",
+      "font": "Noto Sans JP（Google Fonts）",
+      "language": "日本語のみ",
+      "design_elements": {
+        "must_have": [
+          "ヒーローにロゴを大きく表示",
+          "カードUIでサービスを見せる",
+          "フェードインアニメーション",
+          "アイコンを使って視覚的に",
+          "CTAボタンにグラデーション",
+          "ネイビーグラデーション背景"
+        ],
+        "animation": {
+          "style": "minimal_corporate_motion",
+          "effects": ["fade_in", "cut_in_up", "slight_button_hover_motion"],
+          "restriction": ["過度なアニメーション禁止", "企業トーン維持", "prefers-reduced-motion対応"]
+        }
+      },
+      "prohibited": [
+        "黒背景（必ずネイビー系）",
+        "白ベースのデザイン",
+        "誇張表現・保証表現",
+        "対応範囲外の業務を記載",
+        "AI生成感のある安っぽい画像",
+        "過度なアニメーション",
+        "スタートアップ過度演出",
+        "抽象的すぎる理念"
+      ],
+      "image_policy": {
+        "hero": "写真不使用。グラデーション背景 + ロゴ大表示 + 抽象的グラフィック or パーティクル風",
+        "cards": "Lucideアイコンまたはシンプルなアイコン",
+        "platforms": "各プラットフォームのロゴ or テキストベース",
+        "general": "写真よりアイコン・グラフィック中心でAI生成感を排除",
+        "ai_image_generation": "ヒーロー等で必要に応じて別AIで画像生成可能（クライアント了承済み）"
+      }
+    },
+
+    "site_structure": {
+      "pages": [
+        {
+          "title": "TOP（ホーム）",
+          "slug": "フロントページ設定",
+          "status": "既存ページを更新",
+          "sections": [
+            {
+              "name": "ヒーロー",
+              "content": "ロゴ大表示 + キャッチコピー「事業者が本来注力すべき時間を取り戻す。」+ サブコピー + CTA"
+            },
+            {
+              "name": "対応領域",
+              "content": "6枚カードUI（アイコン付き）: 初期設計、商品登録、受注管理、物流連携、運用改善、部分委託"
+            },
+            {
+              "name": "対応プラットフォーム",
+              "content": "Amazon / 楽天 / Yahoo! / Shopify / WooCommerce / BASE・STORES"
+            },
+            {
+              "name": "なぜブロンドか",
+              "content": "企業理念 + 3つの強み"
+            },
+            {
+              "name": "取引の流れ（簡易版）",
+              "content": "5ステップ"
+            },
+            {
+              "name": "CTA",
+              "content": "お悩みセクション + お問い合わせボタン"
+            }
+          ]
+        },
+        {
+          "title": "事業内容",
+          "slug": "事業内容（既存URLエンコード済み）",
+          "existing_url": "/%E4%BA%8B%E6%A5%AD%E5%86%85%E5%AE%B9/",
+          "status": "既存ページを更新",
+          "sections": ["ヒーロー", "主な業務内容（6枚カード）", "システム・ツール対応（3枚カード）", "対応プラットフォーム一覧", "フルフィルメント・物流支援（コールアウト）", "注意事項（非対応範囲明記）", "CTA"]
+        },
+        {
+          "title": "会社概要",
+          "slug": "会社概要（既存URLエンコード済み）",
+          "existing_url": "/%e4%bc%9a%e7%a4%be%e6%a6%82%e8%a6%81/",
+          "status": "既存ページを更新",
+          "sections": ["タイトル + ロゴ", "会社情報テーブル", "企業理念セクション", "CTA"]
+        },
+        {
+          "title": "取引の流れ",
+          "slug": "flow",
+          "status": "新規作成",
+          "sections": ["タイトル + リード文", "5ステップUI", "CTA"]
+        },
+        {
+          "title": "FAQ",
+          "slug": "faq",
+          "status": "新規作成",
+          "sections": ["タイトル", "アコーディオン（6〜8問）", "CTA"],
+          "faq_items": [
+            "どこまで委託できるか",
+            "仕入れ・在庫・発送は？",
+            "契約形態",
+            "見積・相談は可能か",
+            "対応ECプラットフォーム",
+            "最低契約期間",
+            "料金体系",
+            "一人体制で大丈夫か"
+          ]
+        },
+        {
+          "title": "お問い合わせ",
+          "slug": "お問い合わせ（既存URLエンコード済み）",
+          "existing_url": "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/",
+          "status": "既存ページを更新",
+          "sections": ["タイトル + リード文", "Contact Form 7フォーム", "注意書き"],
+          "form_fields": ["会社名", "担当者名", "メールアドレス", "電話番号", "お問い合わせ内容"]
+        },
+        {
+          "title": "採用情報",
+          "slug": "recruit",
+          "status": "新規作成",
+          "sections": ["タイトル + リード文", "正社員", "アルバイト・パート", "業務委託", "応募方法（フォームへ誘導）"]
+        },
+        {
+          "title": "プライバシーポリシー",
+          "slug": "privacy-policy",
+          "status": "既存維持（変更なし）"
+        }
+      ],
+      "additional_pages_optional": [
+        {"title": "免責事項", "slug": "disclaimer"},
+        {"title": "反社会的勢力の排除", "slug": "antisocial"}
+      ]
+    },
+
+    "header_spec": {
+      "type": "スティッキー（上部固定）",
+      "left": "ファビコン用Bロゴ + 「合同会社ブロンド」",
+      "right_nav": ["事業内容", "取引の流れ", "会社概要", "FAQ", "採用情報"],
+      "right_cta": "お問い合わせ（グラデーションボタン）",
+      "background": "ネイビー半透明 + backdrop-filter blur",
+      "mobile": "ハンバーガーメニュー"
+    },
+
+    "footer_spec": {
+      "left_column": {
+        "company_name": "合同会社ブロンド",
+        "address": "〒169-0073 東京都新宿区百人町2丁目20番地12号 1-A",
+        "representative": "代表者：小林 智",
+        "tel": "080-5816-7687",
+        "email": "info@blonde-biz.co.jp",
+        "hours": "受付：平日（必要に応じて調整）"
+      },
+      "right_column": "事業概要の要約",
+      "links": ["プライバシーポリシー", "免責事項", "反社会的勢力の排除"],
+      "copyright": "© 2022 合同会社ブロンド"
+    },
+
+    "implementation_plan": {
+      "phase_1_foundation": {
+        "description": "MCP内部構造調査 → 確実な更新方法の確定",
+        "tasks": [
+          "wp_get_option で page_on_front, show_on_front を取得",
+          "全固定ページのID・タイトル・スラッグ・ステータスを取得",
+          "wp_get_post_types で投稿タイプ一覧取得",
+          "テスト投稿の作成→更新→削除でMCP動作確認",
+          "テーマ情報取得",
+          "Contact Form 7の有無確認"
+        ]
+      },
+      "phase_2_global": {
+        "description": "グローバルCSS・ヘッダー・フッターの適用",
+        "tasks": [
+          "ネイビーダークテーマのグローバルCSS作成・適用",
+          "ヘッダーテンプレート差し替え",
+          "フッターテンプレート差し替え"
+        ]
+      },
+      "phase_3_pages": {
+        "description": "全ページのコンテンツ実装",
+        "tasks": [
+          "TOPページ更新",
+          "事業内容ページ更新",
+          "会社概要ページ更新",
+          "取引の流れ（新規作成）",
+          "FAQ（新規作成）",
+          "採用情報（新規作成）"
+        ]
+      },
+      "phase_4_features": {
+        "description": "機能追加",
+        "tasks": [
+          "Contact Form 7 インストール・設定",
+          "お問い合わせページ更新"
+        ]
+      },
+      "phase_5_polish": {
+        "description": "仕上げ",
+        "tasks": [
+          "画像の調整・アップロード（別AIで生成も可）",
+          "SEO基本設定",
+          "モバイル表示確認・調整",
+          "最終チェック"
+        ]
+      }
+    },
+
+    "existing_site_data": {
+      "current_pages": {
+        "home": "フロントページ（ID未確認）",
+        "services": "/%E4%BA%8B%E6%A5%AD%E5%86%85%E5%AE%B9/",
+        "company": "/%e4%bc%9a%e7%a4%be%e6%a6%82%e8%a6%81/",
+        "contact": "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/",
+        "privacy": "/privacy-policy/"
+      },
+      "current_header_content": "ロゴ画像 + テキストリンク（HOME、事業内容、プライバシーポリシー、会社概要、お問い合わせ）",
+      "current_footer_content": "ロゴ画像 + 同じテキストリンク",
+      "current_issues": [
+        "トップページが文章の羅列で部品化UIなし",
+        "ヘッダーにCTAなし、ナビが弱い",
+        "ブランドカラーが活きていない",
+        "テキストが素人感丸出し",
+        "画像がAI生成感（ChatGPT Image使用）",
+        "フッターに会社情報が不十分",
+        "取引の流れ、FAQ、採用情報ページが未作成"
+      ],
+      "uploaded_images": {
+        "main_logo": "https://blonde-biz.co.jp/wp-content/uploads/2026/02/blonde_logo_transparent_nohalo_white_less_stroke_clean-1024x683.png",
+        "favicon_b": "https://blonde-biz.co.jp/wp-content/uploads/2026/01/blonde_B_from_black_white_less_stroke_clean-e1770009850239.png",
+        "chatgpt_image": "https://blonde-biz.co.jp/wp-content/uploads/2026/01/ChatGPT-Image-2026年1月31日-18_21_31-edited-e1769856087833.png"
+      }
+    },
+
+    "competitor_reference": {
+      "url": "https://art-trading.co.jp/ec-management/netshop-daikou/",
+      "what_to_mimic": [
+        "ヘッダーにCTAを常設",
+        "見出し階層が明確",
+        "カード/ステップなど部品化されたUI",
+        "本文途中/末尾に再CTAを配置",
+        "信頼性を感じる情報設計"
+      ]
+    },
+
+    "important_disclaimers": [
+      "自社での仕入れ・在庫保有・製造は行わない",
+      "梱包・発送などの実作業は外部物流事業者が担当し、当社は運用設計・連携管理を担当",
+      "事業実態とズレる文言（料金・保証・対応範囲の断定）は避ける",
+      "特に「非対応範囲」は法令・許認可領域に触れない表現にする"
+    ],
+
+    "client_other_environments": {
+      "note": "クライアントはClaude Codeに複数のMCPサーバーを接続済み",
+      "connected_mcps": [
+        "blonde-wp（WordPress）",
+        "gw-blonde（Google Workspace）",
+        "gw-chillaxy",
+        "gw-fujisawa",
+        "gw-goodshit",
+        "gw-graytattoo",
+        "gw-master",
+        "gw-mtrx",
+        "airregi",
+        "kintone",
+        "pal",
+        "slack"
+      ]
+    }
+  }
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | 合同会社ブロンド</title>
+  <meta name="description" content="合同会社ブロンドへのお問い合わせ。EC運営代行に関するご相談・お見積りはこちらから。">
+  <link rel="icon" href="https://blonde-biz.co.jp/wp-content/uploads/2026/01/blonde_B_from_black_white_less_stroke_clean-e1770009850239.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="loading-screen"><div class="loading-spinner"></div></div>
+  <div class="scroll-progress"></div>
+  <div class="cursor-glow"></div>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__logo">
+        <img src="https://blonde-biz.co.jp/wp-content/uploads/2026/02/blonde_logo_transparent_nohalo_white_less_stroke_clean-1024x683.png" alt="Blonde" class="header__logo-img">
+      </a>
+      <nav class="header__nav">
+        <ul class="header__nav-list">
+          <li><a href="services.html" class="header__nav-link">事業内容</a></li>
+          <li><a href="flow.html" class="header__nav-link">取引の流れ</a></li>
+          <li><a href="company.html" class="header__nav-link">会社概要</a></li>
+          <li><a href="faq.html" class="header__nav-link">FAQ</a></li>
+          <li><a href="recruit.html" class="header__nav-link">採用情報</a></li>
+        </ul>
+        <div class="magnetic-wrap"><a href="contact.html" class="btn btn--primary btn--sm header__cta">お問い合わせ</a></div>
+      </nav>
+      <button class="header__burger" aria-label="メニュー"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu">
+    <nav class="mobile-menu__list">
+      <a href="services.html" class="mobile-menu__link">事業内容</a>
+      <a href="flow.html" class="mobile-menu__link">取引の流れ</a>
+      <a href="company.html" class="mobile-menu__link">会社概要</a>
+      <a href="faq.html" class="mobile-menu__link">FAQ</a>
+      <a href="recruit.html" class="mobile-menu__link">採用情報</a>
+    </nav>
+    <div class="mobile-menu__cta"><a href="contact.html" class="btn btn--primary">お問い合わせ</a></div>
+  </div>
+
+  <section class="page-hero">
+    <div class="floating-shape floating-shape--1"></div>
+    <div class="floating-shape floating-shape--2"></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <span class="section__label fade-in">Contact</span>
+      <h1 class="page-hero__title fade-in">お問い合わせ</h1>
+      <p class="page-hero__subtitle fade-in">EC運営に関するご相談・お見積りはお気軽にどうぞ。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; max-width:1000px; margin:0 auto;">
+        <!-- Form -->
+        <div>
+          <form class="fade-in" id="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="company">会社名 <span class="required">*必須</span></label>
+              <input type="text" id="company" name="company" class="form-input" placeholder="例：株式会社サンプル" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="name">担当者名 <span class="required">*必須</span></label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="例：山田 太郎" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">メールアドレス <span class="required">*必須</span></label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="例：info@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tel">電話番号</label>
+              <input type="tel" id="tel" name="tel" class="form-input" placeholder="例：03-1234-5678">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">お問い合わせ内容 <span class="required">*必須</span></label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="ご相談内容、ご要望などをご記入ください。" required></textarea>
+            </div>
+            <div style="margin-top:36px;">
+              <div class="magnetic-wrap" style="display:block;text-align:center;">
+                <button type="submit" class="btn btn--primary btn--lg" style="width:100%;">送信する</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Info sidebar -->
+        <div class="fade-in-right">
+          <div style="background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:36px; margin-bottom:24px; backdrop-filter:blur(8px);">
+            <h3 style="font-size:1.125rem; margin-bottom:20px; display:flex; align-items:center; gap:10px;">
+              <i data-lucide="mail" style="width:20px;height:20px;color:var(--color-primary-light);"></i>
+              メールでのお問い合わせ
+            </h3>
+            <p style="color:var(--color-text-secondary); font-size:0.9375rem; line-height:1.9;">
+              フォームをご利用いただけない場合は、直接メールでご連絡ください。
+            </p>
+            <a href="mailto:info@blonde-biz.co.jp" style="display:inline-flex; align-items:center; gap:6px; margin-top:12px; color:var(--color-primary-light); font-weight:600;">info@blonde-biz.co.jp</a>
+          </div>
+
+          <div style="background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:36px; margin-bottom:24px; backdrop-filter:blur(8px);">
+            <h3 style="font-size:1.125rem; margin-bottom:20px; display:flex; align-items:center; gap:10px;">
+              <i data-lucide="phone" style="width:20px;height:20px;color:var(--color-primary-light);"></i>
+              お電話
+            </h3>
+            <p style="color:var(--color-text-secondary); font-size:0.9375rem; line-height:1.9;">
+              お急ぎの場合はお電話でもご対応いたします。
+            </p>
+            <a href="tel:08058167687" style="display:inline-flex; align-items:center; gap:6px; margin-top:12px; color:var(--color-primary-light); font-weight:600;">080-5816-7687</a>
+          </div>
+
+          <div style="background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:36px; backdrop-filter:blur(8px);">
+            <h3 style="font-size:1.125rem; margin-bottom:20px; display:flex; align-items:center; gap:10px;">
+              <i data-lucide="clock" style="width:20px;height:20px;color:var(--color-primary-light);"></i>
+              対応時間
+            </h3>
+            <p style="color:var(--color-text-secondary); font-size:0.9375rem; line-height:1.9;">
+              平日を基本としておりますが、必要に応じて調整いたします。通常2営業日以内にご返信いたします。
+            </p>
+          </div>
+
+          <p style="margin-top:24px; font-size:0.8125rem; color:var(--color-text-muted); line-height:1.8;">
+            ※ お問い合わせいただいた内容は、<a href="privacy.html" style="color:var(--color-text-secondary);">プライバシーポリシー</a>に基づき適切に管理いたします。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="https://blonde-biz.co.jp/wp-content/uploads/2026/02/blonde_logo_transparent_nohalo_white_less_stroke_clean-1024x683.png" alt="Blonde LLC" class="footer__logo">
+        <p class="footer__tagline">法人向けEC運営代行</p>
+      </div>
+      <nav class="footer__nav">
+        <a href="services.html">事業内容</a>
+        <a href="flow.html">取引の流れ</a>
+        <a href="company.html">会社概要</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+      <div class="footer__contact">
+        <a href="mailto:info@blonde-biz.co.jp">info@blonde-biz.co.jp</a>
+      </div>
+      <div class="footer__legal">
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="disclaimer.html">免責事項</a>
+        <a href="antisocial.html">反社会的勢力の排除</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2022 Blonde LLC</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('このフォームは静的プレビュー用です。\n実際のサイトではContact Form 7で送信されます。');
+    });
+  </script>
+  <style>
+    @media (max-width: 768px) {
+      [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</body>
+</html>
